@@ -30,7 +30,7 @@ public class Sting {
     private Pinpoint pinpoint;
 
 
-    public Sting(Flywheel flywheelPollen, Flywheel flywheelNectar, Gates gates, DcMotor augur, MechanumDrive drivetrain, DcMotor intake, /**Webcam webcam,LimelightColorBlob limelight,*/ Pinpoint pinpoint) {
+    public Sting(Flywheel flywheelPollen, Flywheel flywheelNectar, Gates gates, DcMotor augur, MechanumDrive drivetrain, DcMotor intake, Webcam webcam, LimelightColorBlob limelight, Pinpoint pinpoint) {
         this.flywheelNectar = flywheelNectar;
         this.flywheelPollen = flywheelPollen;
         this.gates = gates;
@@ -96,8 +96,8 @@ public class Sting {
                 hardwareMap.get(DcMotor.class, StingHardwareName.BACKLEFTDT.getName()),
                 hardwareMap.get(DcMotor.class, StingHardwareName.BACKRIGHTDT.getName())),
             hardwareMap.get(DcMotor.class, StingHardwareName.INTAKE.getName()),
-            //new Webcam(hardwareMap.get(CameraName.class, StingHardwareName.WEBCAM.getName()), 0, 0, 0, 0, 45, 0),
-            //new LimelightColorBlob(hardwareMap.get(Limelight3A.class, StingHardwareName.LIMELIGHT.getName())),
+            new Webcam(hardwareMap.get(CameraName.class, StingHardwareName.WEBCAM.getName()), 0, 0, 0, 0, 45, 0),
+            new LimelightColorBlob(hardwareMap.get(Limelight3A.class, StingHardwareName.LIMELIGHT.getName())),
             new Pinpoint(hardwareMap.get(GoBildaPinpoint.class, StingHardwareName.PINPOINT.getName()))
         );
     }
@@ -113,8 +113,8 @@ public class Sting {
         FRONTLEFTDT("lf"),
         FRONTRIGHTDT("rf"),
         INTAKE("intake"),
-        //WEBCAM("webcam"),
-        //LIMELIGHT("limelight"),
+        WEBCAM("webcam"),
+        LIMELIGHT("limelight"),
         PINPOINT("pinpoint");
 
         private final String name;

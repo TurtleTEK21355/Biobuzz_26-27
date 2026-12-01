@@ -40,56 +40,25 @@ public class MainTeleOp extends OpMode {
         telemetry.addLine("\nFlywheel Velocities:");
         telemetry.addData("Pollen:", robot.getFlywheelPollen().getVelocity());
         telemetry.addData("Nectar:", robot.getFlywheelNectar().getVelocity());
-        telemetry.addData("Gates Open", robot.getGates().isOpen());
-        telemetry.addData("Pollen Gate", robot.getGates().getPollenPosition());
-        telemetry.addData("Nectar Gate", robot.getGates().getNectarPosition());
 
 
-        robot.getDrivetrain().control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        robot.getDrivetrain().control(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
-        if (gamepad1.left_bumper) {
-            robot.getIntake().setPower(0.8);
-            robot.getFlywheelNectar().setVelocity(300);
-            robot.getFlywheelPollen().setVelocity(300);
-            robot.getAugur().setPower(1);
-            if (robot.getFlywheelNectar().getVelocity()>250 && robot.getFlywheelPollen().getVelocity()>250) {
-                robot.getGates().open();
-            }
-            else {
-                robot.getFlywheelNectar().setVelocity(0);
-                robot.getFlywheelPollen().setVelocity(0);
-                robot.getGates().close();
-            }
-        }
-        else {
-            robot.getIntake().setPower(0);
-            robot.getAugur().setPower(0);
-        }
-
-        if (gamepad1.left_trigger > 0) {
-            robot.getIntake().setPower(0.8);
-            robot.getAugur().setPower(0.8);
-        }
-        else {
-            robot.getIntake().setPower(0);
-            robot.getAugur().setPower(0);
-        }
-
-        if (gamepad1.right_trigger > 0) {
-            robot.getFlywheelNectar().setVelocity(375);
-            robot.getFlywheelPollen().setVelocity(225);
-            if (robot.getFlywheelNectar().getVelocity() > 325 && robot.getFlywheelPollen().getVelocity() > 175) {
-                robot.getGates().open();
-            }
-        }
-        else {
-            robot.getGates().close();
-            robot.getFlywheelNectar().setVelocity(0);
-            robot.getFlywheelPollen().setVelocity(0);
-        }
-
-
-
-        telemetry.update();
+//        if (gamepad1.left_bumper) robot.getIntake().setPower(0.8);
+//        else robot.getIntake().setPower(0);
+//
+//        if (gamepad1.right_bumper) {
+//            robot.getFlywheelNectar().setVelocity(300);
+//            robot.getFlywheelPollen().setVelocity(300);
+//            if (robot.getFlywheelNectar().getVelocity()>280 && robot.getFlywheelPollen().getVelocity()>280)
+//                robot.getGates().open();
+//        } else {
+//            robot.getFlywheelNectar().setVelocity(0);
+//            robot.getFlywheelPollen().setVelocity(0);
+//            robot.getGates().close();
+//        }
+//        robot.getAugur().setPower(gamepad1.left_trigger/2.5);
+//
+//        telemetry.update();
     }
 }

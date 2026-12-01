@@ -49,13 +49,11 @@ public class MechanumDrive {
         this.backRightMotor = backRight;
         this.frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        this.backLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        this.backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.frontLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         this.frontRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         this.backLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         this.backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        setWheelDirection(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
+        setWheelDirection(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD)\
 
 
     }
