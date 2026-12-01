@@ -18,13 +18,21 @@ public class Gates {
     public boolean isOpen() {
         return isOpen;
     }
+
+    public double getPollenPosition() {
+        return pollen.getPosition();
+    }
+
+    public double getNectarPosition() {
+        return nectar.getPosition();
+    }
     public void open() {
-        pollen.setPosition(Constants.gateOpenPosition);
+        pollen.setPosition(1);
         nectar.setPosition(Constants.gateOpenPosition);
         isOpen=true;
     }
     public void close() {
-        pollen.setPosition(Constants.gateClosePosition);
+        pollen.setPosition(0);
         nectar.setPosition(Constants.gateClosePosition);
         isOpen=false;
     }
