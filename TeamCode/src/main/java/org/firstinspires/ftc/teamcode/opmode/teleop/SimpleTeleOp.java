@@ -18,6 +18,7 @@ public class SimpleTeleOp extends OpMode {
     private static final double SLOW_DRIVE_SCALE = 0.4;
     private static final double INTAKE_PRESET_POWER = 0.8;
     private static final double FLYWHEEL_PRESET_VELOCITY = 300.0;
+    private static final double FLYWHEEL_GATE_TOLERANCE = 20.0;
     private static final double FLYWHEEL_FINE_STEP = 50.0;
     private static final double FLYWHEEL_COARSE_STEP = 200.0;
     private static final double AUGUR_TRIGGER_DIVISOR = 2.5;
@@ -33,6 +34,9 @@ public class SimpleTeleOp extends OpMode {
     private double pollenTargetVelocity = 0.0;
     private double nectarTargetVelocity = 0.0;
     private boolean intakeLatched = false;
+    private boolean autoGateMode = false;
+    private boolean wasAutoShooting = false;
+    private boolean prevRightStickButton = false;
 
     @Override
     public void init() {
@@ -67,12 +71,13 @@ public class SimpleTeleOp extends OpMode {
         telemetry.addLine("  Left Bumper (hold): Slow Drive (40%)");
         telemetry.addLine("  Right/Left Trigger: Intake Forward / Reverse");
         telemetry.addLine("  Right Bumper (hold) / A (toggle): Intake 80%");
+        telemetry.addLine("  Y (hold): Auto-Gate Shoot (spin up & open gates at speed)");
         telemetry.addLine("Gamepad 2 (Mechanisms):");
         telemetry.addLine("  Left Stick Y: Augur Fwd/Rev | R/L Trigger: Augur Slow");
         telemetry.addLine("  D-Pad Up/Down (+/-50), Right/Left (+/-200): Nectar Flywheel");
         telemetry.addLine("  Y/A (+/-50), X/B (+/-200): Pollen Flywheel");
         telemetry.addLine("  Left Bumper: Toggle Both Flywheels (0 <-> 300 deg/s)");
-        telemetry.addLine("  Right Bumper: Toggle Gates Open/Close");
+        telemetry.addLine("  Right Bumper: Manual Toggle Gates | R-Stick Click: Auto-Gate Mode");
         telemetry.update();
     }
 
@@ -146,23 +151,50 @@ public class SimpleTeleOp extends OpMode {
             }
         }
 
-        flywheelPollen.setVelocity(pollenTargetVelocity);
-        flywheelNectar.setVelocity(nectarTargetVelocity);
+        if (gamepad2.right_stick_button && !prevRightStickButton) {
+            autoGateMode = !autoGateMode;
+        }
+        prevRightStickButton = gamepad2.right_stick_button;
 
         if (gamepad2.rightBumperWasPressed()) {
+            autoGateMode = false;
             gates.toggle();
         }
+
+        // --- Flywheels & Automatic Gate Opening Shoot ---
+        boolean autoShooting = gamepad1.y;
+        double activePollenVelocity = autoShooting
+                ? (pollenTargetVelocity > 0.0 ? pollenTargetVelocity : FLYWHEEL_PRESET_VELOCITY)
+                : pollenTargetVelocity;
+        double activeNectarVelocity = autoShooting
+                ? (nectarTargetVelocity > 0.0 ? nectarTargetVelocity : FLYWHEEL_PRESET_VELOCITY)
+                : nectarTargetVelocity;
+
+        flywheelPollen.setVelocity(activePollenVelocity);
+        flywheelNectar.setVelocity(activeNectarVelocity);
+
+        if (autoShooting || autoGateMode) {
+            boolean readyToShoot = activePollenVelocity > 0.0
+                    && activeNectarVelocity > 0.0
+                    && flywheelPollen.getVelocity() > activePollenVelocity - FLYWHEEL_GATE_TOLERANCE
+                    && flywheelNectar.getVelocity() > activeNectarVelocity - FLYWHEEL_GATE_TOLERANCE;
+            setGatesOpen(readyToShoot);
+        } else if (wasAutoShooting) {
+            setGatesOpen(false);
+        }
+        wasAutoShooting = autoShooting;
 
         // --- Telemetry ---
         telemetry.addData("Drive Slow Mode", gamepad1.left_bumper);
         drivetrain.powerTelemetry();
         telemetry.addData("Intake Power", "%.2f (Latched: %b)", intakePower, intakeLatched);
         telemetry.addData("Augur Power", "%.2f", augurPower);
+        telemetry.addData("Gate Mode", autoShooting ? "AUTO SHOOT (HOLD)" : (autoGateMode ? "AUTO" : "MANUAL"));
         telemetry.addData("Gates", gates.isOpen() ? "OPEN" : "CLOSED");
         telemetry.addData("Pollen Flywheel (deg/s)", "Target: %.0f | Actual: %.1f | Power: %.2f",
-                pollenTargetVelocity, flywheelPollen.getVelocity(), flywheelPollen.getPower());
+                activePollenVelocity, flywheelPollen.getVelocity(), flywheelPollen.getPower());
         telemetry.addData("Nectar Flywheel (deg/s)", "Target: %.0f | Actual: %.1f | Power: %.2f",
-                nectarTargetVelocity, flywheelNectar.getVelocity(), flywheelNectar.getPower());
+                activeNectarVelocity, flywheelNectar.getVelocity(), flywheelNectar.getPower());
         telemetry.update();
     }
 
@@ -173,6 +205,15 @@ public class SimpleTeleOp extends OpMode {
         augur.setPower(0);
         flywheelPollen.setVelocity(0);
         flywheelNectar.setVelocity(0);
+        setGatesOpen(false);
+    }
+
+    private void setGatesOpen(boolean open) {
+        if (open && !gates.isOpen()) {
+            gates.open();
+        } else if (!open && gates.isOpen()) {
+            gates.close();
+        }
     }
 
     private double applyDeadzone(double value) {
