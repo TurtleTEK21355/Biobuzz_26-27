@@ -36,24 +36,24 @@ public class AutoBluePathUnPsuedoCodedIGuess extends LinearOpMode {
         new Shoot();
 
         //Robot picks up pollen from the garden
-        new MovePIDCommand(new Pose2D(134,134,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance);
+        new MovePIDCommand(new Pose2D(134,134,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU());
 
         //Robot moves to the other side
-        new MovePIDCommand(new Pose2D(144-56,144-120,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance);
+        new MovePIDCommand(new Pose2D(144-56,144-120,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU());
 
         //Robot shoots the 4 pollen
         new Shoot();
 
         //Robot intakes pollen from closest flower
-        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance);
+        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU());
         new IntakeStart();
         new IntakeStop();
-        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance);
+        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU());
         //Robot shoots the 4 pollen
         new Shoot();
 
         //Robot parks
-        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance);
+        new MovePIDCommand(new Pose2D(10,10,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU());
     }
 
     @Override

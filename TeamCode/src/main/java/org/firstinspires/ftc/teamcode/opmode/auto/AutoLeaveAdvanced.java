@@ -39,24 +39,24 @@ public class AutoLeaveAdvanced extends LinearCommandOpMode {
         //new Shoot();
 
         //Robot picks up pollen from the garden
-        addCommand(new MovePIDCommand(new Pose2D(edge,startY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(edge,startY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
 
         //Robot moves to the other side
-        addCommand(new MovePIDCommand(new Pose2D(36,shootY,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
-        addCommand(new MovePIDCommand(new Pose2D(startX,shootY,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(36,shootY,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(startX,shootY,270), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
 
         //Robot shoots the 4 pollen
         //new Shoot();
         //Robot intakes pollen from closest flower
-        addCommand(new MovePIDCommand(new Pose2D(flowerX,flowerY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(flowerX,flowerY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         //new IntakeStart();
         //   new IntakeStop();
-        addCommand(new MovePIDCommand(new Pose2D(startX,shootY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(startX,shootY,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         //Robot shoots the 4 pollen
         //new Shoot();
 
         //Robot parks
-        addCommand(new MovePIDCommand(new Pose2D(edge,72,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(edge,72,0), speed, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
     }
 
     @Override

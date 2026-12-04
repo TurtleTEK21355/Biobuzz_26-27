@@ -32,7 +32,7 @@ public class TestPID extends LinearCommandOpMode {
     public void commands () {
 
 //        addCommand(new MovePIDCommand(new Pose2D(12,88,180), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
-        addCommand(new MovePIDCommand(new Pose2D(-4,4,0), 0, robot.getDrivetrain(), robot.getPinpoint(), tolerance));
+        addCommand(new MovePIDCommand(new Pose2D(-4,4,0), 0, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
 
     }
 

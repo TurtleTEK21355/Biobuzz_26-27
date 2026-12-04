@@ -11,6 +11,7 @@ public class MotorSetPower extends Command {
 
     public MotorSetPower(DcMotor motor, double power) {
         this.motor = motor;
+        this.power = power;
     }
 
     @Override

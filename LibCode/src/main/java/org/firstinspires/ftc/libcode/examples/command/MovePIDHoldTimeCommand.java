@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.libcode.examples.command;
 
+import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.libcode.library.actuator.drivetrain.MechanumDrive;
@@ -15,8 +16,8 @@ public class MovePIDHoldTimeCommand extends MovePIDCommand{
 
 
 
-    public MovePIDHoldTimeCommand(Pose2D target, int holdTime, double speed, MechanumDrive drivetrain, Localizer localizer, Pose2D tolerance) {
-        super(target, speed, drivetrain, localizer, tolerance);
+    public MovePIDHoldTimeCommand(Pose2D target, int holdTime, double speed, MechanumDrive drivetrain, Localizer localizer, Pose2D tolerance, IMU imu) {
+        super(target, speed, drivetrain, localizer, tolerance, imu);
         this.holdTime = holdTime;
     }
 

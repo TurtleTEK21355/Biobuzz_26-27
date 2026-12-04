@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.libcode.examples.command;
 
+import com.qualcomm.robotcore.hardware.IMU;
+
 import org.firstinspires.ftc.libcode.examples.robot.Constants;
 import org.firstinspires.ftc.libcode.library.actuator.drivetrain.MechanumDrive;
 import org.firstinspires.ftc.libcode.library.commandsinternal.Command;
@@ -9,9 +11,11 @@ import org.firstinspires.ftc.libcode.library.internal.pid.PIDControllerSpeedLimi
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryString;
 import org.firstinspires.ftc.libcode.library.sensor.localization.Localizer;
 import org.firstinspires.ftc.libcode.library.sensor.localization.OTOSSensor;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class MovePIDCommand extends Command {
     private Pose2D position;
+    private IMU imu;
     double speed;
     MechanumDrive drivetrain;
     Localizer localizer;
@@ -28,11 +32,14 @@ public class MovePIDCommand extends Command {
      * @param speed Maximum PID speed
      * @param drivetrain
      * @param localizer
+     * @param tolerance
+     * @param imu
      */
-    public MovePIDCommand(Pose2D target, double speed, MechanumDrive drivetrain, Localizer localizer, Pose2D tolerance) {
+    public MovePIDCommand(Pose2D target, double speed, MechanumDrive drivetrain, Localizer localizer, Pose2D tolerance, IMU imu) {
         this.drivetrain = drivetrain;
         this.localizer = localizer;
         this.speed = speed;
+        this.imu = imu;
         yPID = new PIDControllerSpeedLimit(Constants.getLinearPIDConstants(), target.y, tolerance.y, speed);
         xPID = new PIDControllerSpeedLimit(Constants.getLinearPIDConstants(), target.x, tolerance.x, speed);
         hPID = new PIDControllerHeading(Constants.getAngularPIDConstants(), target.h, tolerance.h, speed);
@@ -41,6 +48,8 @@ public class MovePIDCommand extends Command {
     @Override
     public void loop() {
         position = localizer.getPosition();
+//        localizer.setPosition(new Pose2D(position.x, position.y, imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES)));
+
         if (speed != 0) {
             double xCalc = xPID.calculate(position.x);
             double hCalc = hPID.calculate(position.h);

@@ -41,23 +41,23 @@ import org.firstinspires.ftc.libcode.library.internal.pid.PIDConstants;
 public class Constants {
     public static double drivetrainExponentIndex = 3;
     public static double drivetrainMinimumMoveableSpeed = 0.25;
-    public static double otosPhysicalOffsetInchesX = -1.57;
-    public static double otosPhysicalOffsetInchesY = -1.42;
+    public static double otosPhysicalOffsetMMX = 156;
+    public static double otosPhysicalOffsetMMY = -56;
     public static double otosPhysicalOffsetDegreesH = 0;
     public static Pose2D getPhysicalOffset(){
-        return new Pose2D(otosPhysicalOffsetInchesX, otosPhysicalOffsetInchesY, otosPhysicalOffsetDegreesH);
+        return new Pose2D(otosPhysicalOffsetMMX, otosPhysicalOffsetMMY, otosPhysicalOffsetDegreesH);
     }
 
     public static double inchesToEncoderDrivetrain = 41.8013539662;
 
-    public static double drivetrainLinearKp = 0.22;
+    public static double drivetrainLinearKp = 0.07;
     public static double drivetrainLinearKi = 0;
     public static double drivetrainLinearKd = 0;
     public static PIDConstants getLinearPIDConstants() {
         return new PIDConstants(drivetrainLinearKp, drivetrainLinearKi, drivetrainLinearKd);
     }
 
-    public static double drivetrainAngularKp = 0.05;
+    public static double drivetrainAngularKp = 0.01;
     public static double drivetrainAngularKi = 0;
     public static double drivetrainAngularKd = 0;
     public static PIDConstants getAngularPIDConstants() {
