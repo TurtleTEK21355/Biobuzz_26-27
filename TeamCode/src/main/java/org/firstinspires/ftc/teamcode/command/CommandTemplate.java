@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmode.auto;
+package org.firstinspires.ftc.teamcode.command;
 
 //public class CommandTemplate extends Command {
 //    // class variables
