@@ -5,35 +5,38 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import org.firstinspires.ftc.libcode.library.internal.Pose2D;
+import org.firstinspires.ftc.libcode.library.internal.math.Coordinate2D;
 
 public class LimelightColorBlob {
     // WIP !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     private Limelight3A limelight;
     public LimelightColorBlob(Limelight3A limelight) {
         this.limelight = limelight;
-        this.limelight.start();
+        limelight.start();
     }
 
     public LLResult getLatestResult() {
         return limelight.getLatestResult();
     }
 
-    public Pose2D getPositionOfBlob() {
+    public Coordinate2D getAnglesOfBlob() {
         LLResult result = limelight.getLatestResult();
         if (result.isValid()) {
             double degreesX = 0;
             double degreesY = 0;
             double area = 0;
             for(LLResultTypes.ColorResult llData : result.getColorResults()) {
-                degreesX = llData.getTargetXDegrees();
-                degreesY = llData.getTargetYDegrees();
-                area = llData.getTargetArea();
+                if (llData.getTargetArea() > area) {
+                    degreesX = llData.getTargetXDegrees();
+                    degreesY = llData.getTargetYDegrees();
+                    area = llData.getTargetArea();
+                }
             }
             if (area != 0) {
-             // add logic/math here   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+                return new Coordinate2D(degreesX, degreesY);
             }
         }
-        return new Pose2D();
+        return null;
     }
 
 }
