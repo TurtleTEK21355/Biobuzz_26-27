@@ -1,15 +1,11 @@
-package org.firstinspires.ftc.teamcode.opmode.auto;
+package org.firstinspires.ftc.teamcode.opmode.auto.pid;
 
 //import com.bylazar.configurables.annotations.Configurable;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.libcode.examples.command.MovePIDCommand;
-import org.firstinspires.ftc.libcode.library.actuator.drivetrain.MechanumDrive;
 import org.firstinspires.ftc.libcode.library.internal.Pose2D;
-import org.firstinspires.ftc.libcode.library.sensor.localization.Pinpoint;
-import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.command.IntakeStart;
 import org.firstinspires.ftc.teamcode.command.IntakeStop;
 import org.firstinspires.ftc.teamcode.command.Shoot;
