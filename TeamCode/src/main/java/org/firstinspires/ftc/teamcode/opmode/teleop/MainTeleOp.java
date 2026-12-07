@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.command.GatesOpen;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
-@TeleOp(name = "The TeleOp", group = "teleop")
+@TeleOp(name = "The TeleOp", group = "_")
 public class MainTeleOp extends OpMode {
     protected Sting robot;
     private final CommandScheduler commandScheduler = new CommandScheduler();
@@ -36,8 +36,8 @@ public class MainTeleOp extends OpMode {
         telemetry.addLine("Shoot: Right Bumper");
         telemetry.addLine("Pollen Pusher: Right Trigger");
         telemetry.addLine("Intake: Left/Right Dpad (Reverse/Forward)");
-        telemetry.addLine("Reverse Augur: Left Bumper");
-        telemetry.addLine("Stop Augur: Up Dpad");
+        telemetry.addLine("Forward Augur: Left Bumper");
+        telemetry.addLine("Reverse Augur: Up Dpad");
 
         telemetry.update();
     }
@@ -80,11 +80,11 @@ public class MainTeleOp extends OpMode {
         }
 
         if (gamepad2.left_bumper) {
-            robot.getAugur().setPower(-0.7);
-        } else if (gamepad2.dpad_up) {
-            robot.getAugur().setPower(0);
-        } else {
             robot.getAugur().setPower(0.8);
+        } else if (gamepad2.dpad_up) {
+            robot.getAugur().setPower(-0.7);
+        } else {
+            robot.getAugur().setPower(0);
         }
         if (gamepad1.backWasPressed()) {
             robot.getIMU().resetYaw();

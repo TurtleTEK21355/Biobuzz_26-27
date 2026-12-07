@@ -33,7 +33,7 @@ public class JustParkLeft extends LinearCommandOpMode {
     }
 
     public void commands () {
-        addCommand(new MovePIDCommand(new Pose2D(13, 120,-90), 0.3, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(13, 120,-90), 0.35, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
     }
 
     @Override

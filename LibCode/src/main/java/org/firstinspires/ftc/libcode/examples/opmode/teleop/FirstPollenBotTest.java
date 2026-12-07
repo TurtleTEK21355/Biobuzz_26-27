@@ -3,6 +3,7 @@ package org.firstinspires.ftc.libcode.examples.opmode.teleop;
 //import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 //import com.bylazar.gamepad.PanelsGamepad;
 //import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -10,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import org.firstinspires.ftc.libcode.examples.robot.FirstPollenBot;
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 
+@Disabled
 @TeleOp(name = "First Pollen Bot Test", group = "test")
 public class FirstPollenBotTest extends LinearOpMode {
     FirstPollenBot robot;
