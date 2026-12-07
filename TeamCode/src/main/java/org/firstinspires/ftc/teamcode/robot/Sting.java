@@ -46,7 +46,7 @@ public class Sting {
         this.imu = imu;
         this.pollenPusher = pollenPusher;
         flywheelPollen.setDirection(DcMotorSimple.Direction.REVERSE);
-        pinpoint.setPodDirections(GoBildaPinpoint.EncoderDirection.REVERSED, GoBildaPinpoint.EncoderDirection.FORWARD);
+        pinpoint.setPodDirections(GoBildaPinpoint.EncoderDirection.FORWARD, GoBildaPinpoint.EncoderDirection.REVERSED);
         augur.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenPusher.setDirection(Servo.Direction.REVERSE);
 

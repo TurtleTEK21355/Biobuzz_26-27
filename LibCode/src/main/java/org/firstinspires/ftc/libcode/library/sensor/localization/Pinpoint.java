@@ -22,8 +22,6 @@
 
 package org.firstinspires.ftc.libcode.library.sensor.localization;
 
-import static org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser.telemetry;
-
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -39,8 +37,6 @@ public class Pinpoint implements Localizer{
 
         this.pinpoint = pinpoint;
         this.pinpoint.setEncoderResolution(GoBildaPinpoint.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        this.pinpoint.setEncoderDirections(GoBildaPinpoint.EncoderDirection.FORWARD,
-                                           GoBildaPinpoint.EncoderDirection.FORWARD);
         this.pinpoint.resetPosAndIMU();
     }
     public Pose2D getPosition(){
@@ -94,6 +90,6 @@ public class Pinpoint implements Localizer{
     }
     public void positionTelemetry(){
         pinpoint.update();
-        TelemetryPasser.telemetry.addData("Position: ", getPosition());
+        TelemetryPasser.telemetry.addData("Pinpoint Position: ", getPosition());
     }
 }

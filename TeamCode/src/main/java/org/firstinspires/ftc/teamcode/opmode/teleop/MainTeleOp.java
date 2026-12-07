@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.command.GatesOpen;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
-@TeleOp(name = "The TeleOp", group = "_")
+@TeleOp(name = "The TeleOp", group = "1")
 public class MainTeleOp extends OpMode {
     protected Sting robot;
     private final CommandScheduler commandScheduler = new CommandScheduler();

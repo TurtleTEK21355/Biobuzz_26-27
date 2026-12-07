@@ -11,7 +11,7 @@ import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
-@Autonomous(name= "Leave N' Park From Left", group = "auto")
+@Autonomous(name= "Leave N' Park From Left", group = "1")
 public class JustParkLeft extends LinearCommandOpMode {
     //Robot Start
 

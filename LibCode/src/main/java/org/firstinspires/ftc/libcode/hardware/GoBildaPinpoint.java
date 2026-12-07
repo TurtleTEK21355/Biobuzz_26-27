@@ -528,7 +528,7 @@ public class GoBildaPinpoint extends I2cDeviceSynchDevice<I2cDeviceSynchSimple> 
      * @param angleUnit Radians or Degrees
      */
     public void setHeading(double heading, AngleUnit angleUnit){
-        writeByteArray(Register.H_ORIENTATION,(floatToByteArray((float) -angleUnit.toRadians(heading), ByteOrder.LITTLE_ENDIAN)));
+        writeByteArray(Register.H_ORIENTATION,(floatToByteArray((float) angleUnit.toRadians(heading), ByteOrder.LITTLE_ENDIAN)));
     }
 
     /**
@@ -721,8 +721,8 @@ public class GoBildaPinpoint extends I2cDeviceSynchDevice<I2cDeviceSynchSimple> 
      */
     public Pose2D getPosition(){
         return new Pose2D(
-                DistanceUnit.INCH.fromMm(xPosition),
                 DistanceUnit.INCH.fromMm(yPosition),
+                DistanceUnit.INCH.fromMm(xPosition),
                 //this wraps the hOrientation variable from -180° to +180°
                 AngleUnit.DEGREES.fromRadians(((hOrientation + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI));
     }

@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.command.*;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
-@Autonomous(name= "Shoot Path", group = "auto")
+@Autonomous(name= "Shoot Path", group = "1")
 public class ShootPath extends LinearCommandOpMode {
     //Robot Start
 

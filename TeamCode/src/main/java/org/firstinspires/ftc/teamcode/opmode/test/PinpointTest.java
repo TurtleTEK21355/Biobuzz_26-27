@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmode.auto;
+package org.firstinspires.ftc.teamcode.opmode.test;
 
 //import com.bylazar.configurables.annotations.Configurable;
 
@@ -9,7 +9,7 @@ import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
-@Autonomous(name= "Pinpoint Test", group = "auto")
+@Autonomous(name= "Pinpoint Test", group = "test")
 public class PinpointTest extends LinearOpMode {
     //Robot Start
 
