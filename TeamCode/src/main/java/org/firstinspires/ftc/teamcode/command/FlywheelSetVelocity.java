@@ -27,7 +27,7 @@ public class FlywheelSetVelocity extends Command {
 
     @Override
     public boolean isCompleted() {
-        return (Math.abs(flywheel.getVelocity() - velocity) <= 20);
+        return (Math.abs(flywheel.getVelocity() - velocity) <= 10);
 
     }
 

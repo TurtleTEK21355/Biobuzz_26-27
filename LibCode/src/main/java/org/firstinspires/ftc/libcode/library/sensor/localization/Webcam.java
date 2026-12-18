@@ -11,6 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase;
 import org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc;
@@ -91,25 +92,21 @@ public class Webcam {
         StringBuilder outputString = new StringBuilder();
         for (AprilTagDetection detection : currentDetections) {
             // TODO: Update to new vision APIS
-            if ( detection instanceof AprilTagSingleDetection ) {
-                // Create local copy of detection but casting to AprilTagSingleDetection type
-                // so that we can properly interpret the metadata and id information.
-                AprilTagSingleDetection singleDet = (AprilTagSingleDetection) detection;
-                if (singleDet.metadata != null) {
-                    outputString.append("ID ")
-                            .append(singleDet.id)
-                            .append("\nx ")
-                            .append(singleDet.ftcPose.x)
+            if ( detection instanceof AprilTagClusterDetection ) {
+                AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
+                if (clusterDet.metadata != null) {
+                    outputString.append("\nx ")
+                            .append(clusterDet.ftcPose.x)
                             .append("\ny ")
-                            .append(singleDet.ftcPose.y)
+                            .append(clusterDet.ftcPose.y)
                             .append("\nz ")
-                            .append(singleDet.ftcPose.z)
+                            .append(clusterDet.ftcPose.z)
                             .append("\npitch ")
-                            .append(singleDet.ftcPose.pitch)
+                            .append(clusterDet.ftcPose.pitch)
                             .append("\nroll ")
-                            .append(singleDet.ftcPose.roll)
+                            .append(clusterDet.ftcPose.roll)
                             .append("\nyaw ")
-                            .append(singleDet.ftcPose.yaw);
+                            .append(clusterDet.ftcPose.yaw);
                 } else {
                     outputString.append("\nDetection Unknown");
                 }
@@ -122,13 +119,10 @@ public class Webcam {
     public Pose2D robotGlobalPositionFromTag() {
         StringBuilder outputString = new StringBuilder();
         for (AprilTagDetection detection : currentDetections) {
-            // TODO: Update to new vision APIS
-            if ( detection instanceof AprilTagSingleDetection ) {
-                // Create local copy of detection but casting to AprilTagSingleDetection type
-                // so that we can properly interpret the metadata and id information.
-                AprilTagSingleDetection singleDet = (AprilTagSingleDetection) detection;
-                if (singleDet.metadata != null) {
-                    Pose3D pose = singleDet.robotPose;
+            if ( detection instanceof AprilTagClusterDetection ) {
+                AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
+                if (clusterDet.metadata != null) {
+                    Pose3D pose = clusterDet.robotPose;
                     return new Pose2D(pose.getPosition().x, pose.getPosition().y, pose.getOrientation().getYaw());
                 }
             }
@@ -153,35 +147,37 @@ public class Webcam {
         currentDetections = aprilTag.getDetections();
     }
 
-    public AprilTagDetection getDetection(int id) {
+    public AprilTagClusterDetection getDetection() {
         for (AprilTagDetection detection : currentDetections) {
-            // TODO: Update to new vision APIS
-//            if (detection.metadata != null) {
-//                if (detection.id == id) {
-//                    return detection;
-//                }
-//            }
-
+            if (detection instanceof AprilTagClusterDetection) {
+                AprilTagClusterDetection clusterDetection = (AprilTagClusterDetection) detection;
+                if (clusterDetection.ftcPose != null) {
+                    return clusterDetection;
+                }
+            }
         }
         return null;
     }
 
-    public Double getRange(AprilTagDetection detection) {
-        // TODO: Update to new vision APIS
-//        if (detection != null && detection.metadata != null) {
-//            return detection.ftcPose.range;
-//        }
-        return null;
-    }
-
-    public Pose2D getRelativePositionFromTag(Pose2D currentPosition, int tagID) { //gotta pass in the current because otherwise it will reset the position every time it doesn't detect a goal
-        AprilTagDetection specifiedTagDetection = getDetection(tagID);
-        if (specifiedTagDetection != null) {
-            Pose2D specifedTagRelativePosition = new Pose2D(specifiedTagDetection.robotPose);
-            TelemetryPasser.telemetry.addData("tagRelativePos", specifedTagRelativePosition);
-            TelemetryPasser.telemetry.addData("distancetotag", currentPosition.distanceTo(specifedTagRelativePosition));
+    public Pose2D getRelativePositionFromTag(Pose2D currentPosition) { //gotta pass in the current because otherwise it will reset the position every time it doesn't detect a goal
+        AprilTagDetection detection = getDetection();
+        if (detection != null) {
+            Pose2D relativePos = new Pose2D(detection.robotPose);
+            TelemetryPasser.telemetry.addData("tagRelativePos", relativePos);
+            TelemetryPasser.telemetry.addData("distancetotag", currentPosition.distanceTo(relativePos));
         }
         return currentPosition;
+    }
+
+    public boolean detectionExists(){
+        for (AprilTagDetection detection : currentDetections) {
+            if (detection instanceof AprilTagClusterDetection) {
+                if (detection.ftcPose != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
 }

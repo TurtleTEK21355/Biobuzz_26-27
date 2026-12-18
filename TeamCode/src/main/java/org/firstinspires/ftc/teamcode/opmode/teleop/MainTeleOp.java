@@ -63,29 +63,31 @@ public class MainTeleOp extends OpMode {
 
         robot.getDrivetrain().fcControl(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, robot.getIMU().getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
 
-        if (gamepad1.right_bumper || gamepad2.dpad_right) robot.getIntake().setPower(0.7);
-        else if (gamepad1.left_bumper || gamepad2.dpad_left) robot.getIntake().setPower(-0.7);
-        else robot.getIntake().setPower(0);
 
-        robot.getFlywheelNectar().setVelocity(370);
-        robot.getFlywheelPollen().setVelocity(270);
+
+        robot.getFlywheelNectar().setVelocity(0);
+        robot.getFlywheelPollen().setVelocity(260);
         if (gamepad2.right_bumper) {
-            if (robot.getFlywheelNectar().getVelocity()>350 && robot.getFlywheelPollen().getVelocity()>250)
+            if (robot.getFlywheelNectar().getVelocity()>-30 && robot.getFlywheelPollen().getVelocity()>250)
                 robot.getGates().open();
-            robot.getPollenPusher().setPosition(0.3);
-
+            robot.getAugur().setPower(0.8);
+            robot.getIntake().setPower(0.7);
         } else {
             robot.getGates().close();
-            robot.getPollenPusher().setPosition(gamepad1.right_trigger*0.75+0.25);
+            robot.getPollenPusher().setPosition(gamepad1.right_trigger*0.55+0.45);
+            if (gamepad2.left_bumper) {
+                robot.getAugur().setPower(0.8);
+            } else if (gamepad2.dpad_up) {
+                robot.getAugur().setPower(-0.7);
+            } else {
+                robot.getAugur().setPower(0);
+            }
+            if (gamepad1.right_bumper || gamepad2.dpad_right) robot.getIntake().setPower(0.7);
+            else if (gamepad1.left_bumper || gamepad2.dpad_left) robot.getIntake().setPower(-0.7);
+            else robot.getIntake().setPower(0);
         }
 
-        if (gamepad2.left_bumper) {
-            robot.getAugur().setPower(0.8);
-        } else if (gamepad2.dpad_up) {
-            robot.getAugur().setPower(-0.7);
-        } else {
-            robot.getAugur().setPower(0);
-        }
+
         if (gamepad1.backWasPressed()) {
             robot.getIMU().resetYaw();
         }

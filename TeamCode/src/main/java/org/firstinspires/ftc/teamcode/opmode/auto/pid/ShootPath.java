@@ -5,6 +5,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto.pid;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.libcode.examples.command.MovePIDCommand;
+import org.firstinspires.ftc.libcode.examples.command.MovePIDHoldTimeCommand;
 import org.firstinspires.ftc.libcode.examples.command.TimerCommand;
 import org.firstinspires.ftc.libcode.library.commandsinternal.LinearCommandOpMode;
 import org.firstinspires.ftc.libcode.library.internal.Pose2D;
@@ -18,7 +19,7 @@ public class ShootPath extends LinearCommandOpMode {
     //Robot Start
 
     Sting robot;
-    Pose2D tolerance = new Pose2D(1.5,1.5,5);
+    Pose2D tolerance = new Pose2D(1.5,1.5,10);
 
     @Override
     public void initialize() {
@@ -34,12 +35,12 @@ public class ShootPath extends LinearCommandOpMode {
 
     public void commands () {
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
-        addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 230));
+        addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 220));
         addCommand(new GatesOpen(robot.getGates()));
-        addCommand(new MotorSetPower(robot.getAugur(), 0.7));
+        addCommand(new MotorSetPower(robot.getAugur(), 0.5));
         addCommand(new MotorSetPower(robot.getIntake(), 0.65));
 
-        addCommand(new TimerCommand(4000));
+        addCommand(new TimerCommand(2500));
         addCommand(new GatesClose(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0));
         addCommand(new MotorSetPower(robot.getIntake(), 0));
@@ -48,8 +49,7 @@ public class ShootPath extends LinearCommandOpMode {
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.1));
 
         addCommand(new MovePIDCommand(new Pose2D(12,12,180), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
-        addCommand(new MovePIDCommand(new Pose2D(10,90,180), 0.55, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
-
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(10,90,180), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
     }
 
     @Override

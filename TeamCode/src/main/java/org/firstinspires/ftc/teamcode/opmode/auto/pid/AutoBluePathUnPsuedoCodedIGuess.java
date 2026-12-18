@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto.pid;
 
 //import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.libcode.examples.command.MovePIDCommand;
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.teamcode.command.Shoot;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
+@Disabled
 @Autonomous(name="Blue", group = "auto")
 public class AutoBluePathUnPsuedoCodedIGuess extends LinearOpMode {
     //Robot Start

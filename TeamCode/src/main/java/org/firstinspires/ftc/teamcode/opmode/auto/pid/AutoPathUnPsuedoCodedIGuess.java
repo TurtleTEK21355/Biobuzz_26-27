@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto.pid;
 
 //import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.libcode.examples.command.*;
 import org.firstinspires.ftc.libcode.library.commandsinternal.LinearCommandOpMode;
@@ -9,6 +10,7 @@ import org.firstinspires.ftc.libcode.library.internal.Pose2D;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
+@Disabled
 @Autonomous(name="Yeah", group = "auto")
 public class AutoPathUnPsuedoCodedIGuess extends LinearCommandOpMode {
     //Robot Start
