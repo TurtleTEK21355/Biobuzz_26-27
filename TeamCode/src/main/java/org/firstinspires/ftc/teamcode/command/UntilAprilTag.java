@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.command;
 
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.libcode.library.commandsinternal.Command;
 import org.firstinspires.ftc.libcode.library.internal.Pose2D;
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryString;
@@ -10,16 +12,28 @@ public class UntilAprilTag extends Command {
 
     Webcam webcam;
     Pinpoint pinpoint;
-    public UntilAprilTag(Webcam webcam, Pinpoint pinpoint) {
+    ElapsedTime timer;
+    int maximumWait;
+    public UntilAprilTag(Webcam webcam, Pinpoint pinpoint, int maximumWait) {
         this.webcam = webcam;
         this.pinpoint = pinpoint;
+        this.maximumWait = maximumWait;
+        timer = new ElapsedTime();
+    }
+
+    @Override
+    public void init() {
+        dataKey = "fallback";
+        data = false;
+        timer.reset();
     }
 
     @Override
     public void loop() {
         webcam.updateDetections();
-        Pose2D position = webcam.robotGlobalPositionFromTag();
-        if (position!=null) pinpoint.setPosition(position);
+        if (timer.milliseconds()>maximumWait) {
+            data = true;
+        } 
     }
 
     @Override

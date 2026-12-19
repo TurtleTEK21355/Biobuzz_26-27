@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.command.GatesClose;
 import org.firstinspires.ftc.teamcode.command.GatesOpen;
 import org.firstinspires.ftc.teamcode.command.MotorSetPower;
 import org.firstinspires.ftc.teamcode.command.ServoSetPosition;
+import org.firstinspires.ftc.teamcode.command.UntilAprilTag;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
@@ -36,45 +37,68 @@ public class OppositeShootPath extends LinearCommandOpMode {
     }
 
     public void commands () {
+        addCommand(new UntilAprilTag(robot.getWebcam(), robot.getPinpoint(), 2000));
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
         addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 220));
         addCommand(new GatesOpen(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0.5));
         addCommand(new MotorSetPower(robot.getIntake(), 0.65));
 
-        addCommand(new TimerCommand(2500));
+        addCommand(new TimerCommand(3000));
         addCommand(new GatesClose(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0));
         addCommand(new MotorSetPower(robot.getIntake(), 0));
 
         addCommand(new MovePIDCommand(new Pose2D(61,110,0), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
-        addCommand(new MovePIDHoldTimeCommand(new Pose2D(40,110,0), 1000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(44,110,0), 1000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 1.0));
         addCommand(new TimerCommand(1000));
         addCommand(new MotorSetPower(robot.getIntake(), 0.65));
 
-        addCommand(new MovePIDHoldTimeCommand(new Pose2D(40,110,0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(44,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(51,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(41,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(51,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(41,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(51,125,0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+
+
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(44,110,0), 2000, 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
         addCommand(new TimerCommand(1000));
-        addCommand(new MovePIDCommand(new Pose2D(61,120,0), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
-        addCommand(new MovePIDCommand(new Pose2D(61,132,0), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(61,120,0), 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDCommand(new Pose2D(61,132,0), 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
 
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
         addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 220));
         addCommand(new GatesOpen(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0.5));
+        addCommand(new MotorSetPower(robot.getIntake(), 0.65));
 
         addCommand(new TimerCommand(2500));
         addCommand(new GatesClose(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0));
         addCommand(new MotorSetPower(robot.getIntake(), 0));
+        addCommand(new MovePIDCommand(new Pose2D(61,124,0), 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(9,124,0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+    }
+
+    public void fallback () {
+        robot.getIntake().setPower(0);
+        robot.getAugur().setPower(0);
+        robot.getGates().close();
         addCommand(new MovePIDCommand(new Pose2D(61,124,0), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
-        addCommand(new MovePIDHoldTimeCommand(new Pose2D(9,122,0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(9,124,0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+
     }
 
     @Override
     public void runOpMode() {
         super.runOpMode();
+        if (fallback) {
+            fallback();
+            fallback = false;
+        }
     }
 
     @Override

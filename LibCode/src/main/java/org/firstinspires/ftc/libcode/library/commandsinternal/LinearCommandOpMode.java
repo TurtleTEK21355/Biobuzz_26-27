@@ -6,6 +6,7 @@ import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 
 public abstract class LinearCommandOpMode extends LinearOpMode {
     private CommandScheduler commandScheduler = new CommandScheduler();
+    protected boolean fallback = false;
     @Override
     public void runOpMode() {
         TelemetryPasser.telemetry = telemetry;
@@ -15,6 +16,12 @@ public abstract class LinearCommandOpMode extends LinearOpMode {
             commandScheduler.loop();
             TelemetryPasser.telemetry.addLine(commandScheduler.getTelemetry());
             TelemetryPasser.telemetry.update();
+            if (commandScheduler.getData("fallback") instanceof Boolean) {
+                if ((Boolean) commandScheduler.getData("fallback")) {
+                    commandScheduler.emptyAll();
+                    fallback = true;
+                }
+            }
         }
         cleanup(); //for blackboard or resetting of odometry
     }

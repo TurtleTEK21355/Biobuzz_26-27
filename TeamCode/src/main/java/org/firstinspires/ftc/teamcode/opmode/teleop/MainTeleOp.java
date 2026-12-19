@@ -66,9 +66,9 @@ public class MainTeleOp extends OpMode {
 
 
         robot.getFlywheelNectar().setVelocity(0);
-        robot.getFlywheelPollen().setVelocity(260);
+        robot.getFlywheelPollen().setVelocity(265);
         if (gamepad2.right_bumper) {
-            if (robot.getFlywheelNectar().getVelocity()>-30 && robot.getFlywheelPollen().getVelocity()>250)
+            if (robot.getFlywheelNectar().getVelocity()>-30 && robot.getFlywheelPollen().getVelocity()>255)
                 robot.getGates().open();
             robot.getAugur().setPower(0.8);
             robot.getIntake().setPower(0.7);

@@ -172,7 +172,7 @@ public class Webcam {
     public boolean detectionExists(){
         for (AprilTagDetection detection : currentDetections) {
             if (detection instanceof AprilTagClusterDetection) {
-                if (detection.ftcPose != null) {
+                if (detection.ftcPose != null && ((AprilTagClusterDetection) detection).percentClusterFound>33) {
                     return true;
                 }
             }
