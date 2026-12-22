@@ -69,7 +69,7 @@ public class OppositeShootPath extends LinearCommandOpMode {
 
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
         addCommand(new MotorSetPower(robot.getAugur(), -0.4));
-        addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 270));
+        addCommand(new FlywheelSetVelocity(robot.getFlywheelPollen(), 260));
         addCommand(new GatesOpen(robot.getGates()));
         addCommand(new MotorSetPower(robot.getAugur(), 0.5));
         addCommand(new MotorSetPower(robot.getIntake(), 0.8));
