@@ -15,15 +15,11 @@ public abstract class LinearCommandOpMode extends LinearOpMode {
         waitForStart();
         while (!commandScheduler.isCompleted() && !commandScheduler.isCompletedFallback() && opModeIsActive()) {
             commandScheduler.loop();
-//            if (!fallback) commandScheduler.loop();
-//            else commandScheduler.fallbackLoop();
+            if (!fallback) commandScheduler.loop();
+            else commandScheduler.fallbackLoop();
             TelemetryPasser.telemetry.addLine(commandScheduler.getTelemetry());
             TelemetryPasser.telemetry.update();
-            if (commandScheduler.getData("fallback") instanceof Boolean) {
-                fallback = (Boolean) commandScheduler.getData("fallback");
-            } else {
-                fallback = false;
-            }
+            fallback = commandScheduler.getData("fallback").equals(true);
         }
         cleanup(); //for blackboard or resetting of odometry
     }

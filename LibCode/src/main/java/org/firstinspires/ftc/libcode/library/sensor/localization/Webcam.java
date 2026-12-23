@@ -169,10 +169,10 @@ public class Webcam {
         return currentPosition;
     }
 
-    public boolean detectionExists(){
+    public boolean fullClusterExists(){
         for (AprilTagDetection detection : currentDetections) {
             if (detection instanceof AprilTagClusterDetection) {
-                if (detection.ftcPose != null && ((AprilTagClusterDetection) detection).percentClusterFound>33) {
+                if (detection.ftcPose != null && ((AprilTagClusterDetection) detection).percentClusterFound==100) {
                     return true;
                 }
             }

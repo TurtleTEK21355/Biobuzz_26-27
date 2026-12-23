@@ -2,11 +2,11 @@ package org.firstinspires.ftc.teamcode.command;
 
 
 import org.firstinspires.ftc.libcode.library.commandsinternal.Command;
-import org.firstinspires.ftc.teamcode.robot.subsystem.Gates;
+import org.firstinspires.ftc.teamcode.robot.subsystem.Gate;
 
 public class GatesOpen extends Command {
-    Gates gates;
-    public GatesOpen(Gates gates) { this.gates = gates; }
+    Gate gates;
+    public GatesOpen(Gate gates) { this.gates = gates; }
 
     @Override
     public void init() { gates.open(); }

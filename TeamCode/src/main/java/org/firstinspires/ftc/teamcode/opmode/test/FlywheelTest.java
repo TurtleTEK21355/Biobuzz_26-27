@@ -20,28 +20,22 @@ public class FlywheelTest extends LinearOpMode {
         robot = Sting.build(hardwareMap);
         telemetry.update();
 
-        double velocityPollen = 0;
-        double velocityNectar = 0;
+        double velocity = 0;
         waitForStart();
-        robot.getGates().open();
+        robot.getGate().open();
         while(opModeIsActive()) {
             robot.getDrivetrain().control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad2.left_stick_x);
 
             robot.setIntakePower(gamepad1.left_trigger);
 
-            if (gamepad1.dpadDownWasPressed()) {velocityNectar -= 10;}
-            if (gamepad1.dpadUpWasPressed()) {velocityNectar += 10;}
-            if (gamepad1.dpadLeftWasPressed()) {velocityNectar -= 200;}
-            if (gamepad1.dpadRightWasPressed()) {velocityNectar += 200;}
 
-            if (gamepad1.aWasPressed()) {velocityPollen -= 10;}
-            if (gamepad1.yWasPressed()) {velocityPollen += 10;}
-            if (gamepad1.bWasPressed()) {velocityPollen -= 200;}
-            if (gamepad1.xWasPressed()) {velocityPollen += 200;}
+            if (gamepad1.aWasPressed()) {velocity -= 10;}
+            if (gamepad1.yWasPressed()) {velocity += 10;}
+            if (gamepad1.bWasPressed()) {velocity -= 200;}
+            if (gamepad1.xWasPressed()) {velocity += 200;}
 
-            robot.setFlywheelNectarVelocity(velocityNectar);
-            robot.setFlywheelPollenVelocity(velocityPollen);
-            robot.flywheelsTelemetry();
+            robot.setFlywheelVelocity(velocity);
+            robot.flywheelTelemetry();
 
             telemetry.update();
         }

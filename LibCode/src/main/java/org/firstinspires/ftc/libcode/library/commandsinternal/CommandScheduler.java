@@ -12,6 +12,7 @@ public class CommandScheduler{
     private String telemetryString = "";
     private final HashMap<String, Object> dataMap = new HashMap<>();
     private boolean initLock = false;
+    private boolean fallbackInitLock = false;
 
     public CommandScheduler(Command... commands) {
         commandQueue.addAll(Arrays.asList(commands));
@@ -36,7 +37,6 @@ public class CommandScheduler{
     public void loop() {
         if (commandQueue.isEmpty()) { //has to check this first otherwise it will get destroyed
             return;
-
         }
 
         Command command = commandQueue.peek();
@@ -44,7 +44,6 @@ public class CommandScheduler{
         if (!initLock) {
             command.init();
             initLock = true;
-
         }
 
         command.loop();
@@ -53,42 +52,34 @@ public class CommandScheduler{
         telemetryString = telemetryString.concat("Command Running: " + command.dataKey);
         telemetryString = command.telemetry();
 
-
         if (command.isCompleted()) {
             commandQueue.remove();
             initLock = false;
-
         }
-
     }
 
     public void fallbackLoop() {
         if (fallbackCommandQueue.isEmpty()) { //has to check this first otherwise it will get destroyed
             return;
-
         }
 
-        Command command = fallbackCommandQueue.peek();
+        Command fallbackCommand = fallbackCommandQueue.peek();
 
-        if (!initLock) {
-            command.init();
-            initLock = true;
-
+        if (!fallbackInitLock) {
+            fallbackCommand.init();
+            fallbackInitLock = true;
         }
 
-        command.loop();
-        dataMap.put(command.dataKey, command.data);
+        fallbackCommand.loop();
+        dataMap.put(fallbackCommand.dataKey, fallbackCommand.data);
 
-        telemetryString = telemetryString.concat("Fallback Command Running: " + command.dataKey);
-        telemetryString = command.telemetry();
+        telemetryString = telemetryString.concat("Fallback Command Running: " + fallbackCommand.dataKey);
+        telemetryString = fallbackCommand.telemetry();
 
-
-        if (command.isCompleted()) {
+        if (fallbackCommand.isCompleted()) {
             fallbackCommandQueue.remove();
-            initLock = false;
-
+            fallbackInitLock = false;
         }
-
     }
 
     public String getTelemetry() {

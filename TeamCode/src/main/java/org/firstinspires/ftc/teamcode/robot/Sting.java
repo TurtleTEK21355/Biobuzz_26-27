@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -11,18 +10,16 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.libcode.hardware.GoBildaPinpoint;
 import org.firstinspires.ftc.libcode.library.actuator.drivetrain.MechanumDrive;
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
-import org.firstinspires.ftc.libcode.library.sensor.localization.LimelightColorBlob;
 import org.firstinspires.ftc.libcode.library.sensor.localization.Pinpoint;
 import org.firstinspires.ftc.libcode.library.sensor.localization.Webcam;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Flywheel;
-import org.firstinspires.ftc.teamcode.robot.subsystem.Gates;
+import org.firstinspires.ftc.teamcode.robot.subsystem.Gate;
 
 public class Sting {
 
-    private Flywheel flywheelNectar;
-    private Flywheel flywheelPollen;
-    private Gates gates;
+    private Flywheel flywheel;
+    private Gate gate;
     private MechanumDrive drivetrain;
     private DcMotor intake;
     private DcMotor augur;
@@ -33,10 +30,9 @@ public class Sting {
     private Servo pollenPusher;
 
 
-    public Sting(Flywheel flywheelPollen, Flywheel flywheelNectar, Gates gates, DcMotor augur, MechanumDrive drivetrain, DcMotor intake, Webcam webcam, Pinpoint pinpoint, IMU imu, Servo pollenPusher) {
-        this.flywheelNectar = flywheelNectar;
-        this.flywheelPollen = flywheelPollen;
-        this.gates = gates;
+    public Sting(Flywheel flywheel, Gate gate, DcMotor augur, MechanumDrive drivetrain, DcMotor intake, Webcam webcam, Pinpoint pinpoint, IMU imu, Servo pollenPusher) {
+        this.flywheel = flywheel;
+        this.gate = gate;
         this.augur = augur;
         this.drivetrain = drivetrain;
         this.intake = intake;
@@ -45,33 +41,27 @@ public class Sting {
         this.pinpoint = pinpoint;
         this.imu = imu;
         this.pollenPusher = pollenPusher;
-        flywheelPollen.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
         pinpoint.setPodDirections(GoBildaPinpoint.EncoderDirection.REVERSED, GoBildaPinpoint.EncoderDirection.FORWARD);
         augur.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenPusher.setDirection(Servo.Direction.REVERSE);
 
 
     }
-    public void setFlywheelNectarVelocity(double velocity) { flywheelNectar.setVelocity(velocity); }
-    public void setFlywheelPollenVelocity(double velocity) { flywheelPollen.setVelocity(velocity); }
+    public void setFlywheelVelocity(double velocity) { flywheel.setVelocity(velocity); }
     public void setIntakePower(double power) { intake.setPower(power); }
     public MechanumDrive getDrivetrain() { return drivetrain; }
-    public Flywheel getFlywheelPollen() { return flywheelPollen; }
-    public Flywheel getFlywheelNectar() { return flywheelNectar; }
+    public Flywheel getFlywheel() { return flywheel; }
 
     public Webcam getWebcam() { return webcam; }
 //    public LimelightColorBlob getLimelight() { return limelight; }
     public Pinpoint getPinpoint() { return pinpoint; }
-    public Gates getGates() { return gates; }
+    public Gate getGate() { return gate; }
     public DcMotor getIntake() { return intake; }
     public DcMotor getAugur() { return augur; }
 
-    public void flywheelsTelemetry(){
-        TelemetryPasser.telemetry.addLine("\nRight Flywheel:");
-        flywheelPollen.telemetry();
-        TelemetryPasser.telemetry.addLine("\nLeft Flywheel:");
-        flywheelNectar.telemetry();
-        TelemetryPasser.telemetry.addLine("\n");
+    public void flywheelTelemetry(){
+        flywheel.telemetry();
 
     }
 
@@ -91,11 +81,8 @@ public class Sting {
      */
     public static Sting build(HardwareMap hardwareMap) {
         return new Sting(
-            new Flywheel(hardwareMap.get(DcMotorEx.class, StingHardwareName.FLYWHEELPOLLEN.getName())),
-            new Flywheel(hardwareMap.get(DcMotorEx.class, StingHardwareName.FLYWHEELNECTAR.getName())),
-            new Gates(
-                    hardwareMap.get(Servo.class, StingHardwareName.GATEPOLLEN.getName()),
-                    hardwareMap.get(Servo.class, StingHardwareName.GATENECTAR.getName())),
+            new Flywheel(hardwareMap.get(DcMotorEx.class, StingHardwareName.FLYWHEEL.getName())),
+            new Gate(hardwareMap.get(Servo.class, StingHardwareName.GATE.getName())),
             hardwareMap.get(DcMotor.class, StingHardwareName.AUGUR.getName()),
             new MechanumDrive(
                 hardwareMap.get(DcMotor.class, StingHardwareName.FRONTLEFTDT.getName()),
@@ -120,10 +107,8 @@ public class Sting {
     }
 
     public enum StingHardwareName {
-        FLYWHEELPOLLEN("flywheel_pollen"),
-        FLYWHEELNECTAR("flywheel_nectar"),
-        GATEPOLLEN("gate_pollen"),
-        GATENECTAR("gate_nectar"),
+        FLYWHEEL("flywheel"),
+        GATE("gate"),
         AUGUR("augur"),
         BACKLEFTDT("lb"),
         BACKRIGHTDT("rb"),

@@ -3,25 +3,16 @@ package org.firstinspires.ftc.teamcode.opmode.teleop;
 //import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.libcode.examples.command.SimultaneousAllCommand;
-import org.firstinspires.ftc.libcode.library.commandsinternal.Command;
 import org.firstinspires.ftc.libcode.library.commandsinternal.CommandScheduler;
-import org.firstinspires.ftc.libcode.library.internal.Pose2D;
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.command.FlywheelSetVelocity;
-import org.firstinspires.ftc.teamcode.command.GatesOpen;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
 @TeleOp(name = "The TeleOp", group = "1")
 public class MainTeleOp extends OpMode {
     protected Sting robot;
-    private final CommandScheduler commandScheduler = new CommandScheduler();
-
-
 
     @Override
     public void init() {
@@ -55,25 +46,23 @@ public class MainTeleOp extends OpMode {
         telemetry.addLine("Reverse Augur: Left Bumper");
         telemetry.addLine("Stop Augur: Up Dpad\n");
         telemetry.addData("Position (Pinpoint)", robot.getPinpoint().getPosition());
-        telemetry.addLine("\nFlywheel Velocities:");
-        telemetry.addData("Pollen:", robot.getFlywheelPollen().getVelocity());
-        telemetry.addData("Nectar:", robot.getFlywheelNectar().getVelocity());
-        telemetry.addData("\nPollen Gate Position: ", robot.getGates().getPositionPollen());
+        telemetry.addLine("\nFlywheel Velocity:");
+        telemetry.addData("Pollen:", robot.getFlywheel().getVelocity());
+        telemetry.addData("\nPollen Gate Position: ", robot.getGate().getGate().getPosition());
 
 
         robot.getDrivetrain().fcControl(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, robot.getIMU().getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
 
 
 
-        robot.getFlywheelNectar().setVelocity(0);
-        robot.getFlywheelPollen().setVelocity(265);
+        robot.getFlywheel().setVelocity(265);
         if (gamepad2.right_bumper) {
-            if (robot.getFlywheelNectar().getVelocity()>-30 && robot.getFlywheelPollen().getVelocity()>255)
-                robot.getGates().open();
+            if (robot.getFlywheel().getVelocity()>255)
+                robot.getGate().open();
             robot.getAugur().setPower(0.8);
             robot.getIntake().setPower(0.7);
         } else {
-            robot.getGates().close();
+            robot.getGate().close();
             robot.getPollenPusher().setPosition(gamepad1.right_trigger*0.55+0.45);
             if (gamepad2.left_bumper) {
                 robot.getAugur().setPower(0.8);
@@ -87,10 +76,8 @@ public class MainTeleOp extends OpMode {
             else robot.getIntake().setPower(0);
         }
 
+        if (gamepad1.backWasPressed()) robot.getIMU().resetYaw();
 
-        if (gamepad1.backWasPressed()) {
-            robot.getIMU().resetYaw();
-        }
         telemetry.update();
     }
 }

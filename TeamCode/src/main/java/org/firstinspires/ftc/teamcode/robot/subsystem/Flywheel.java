@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.robot.subsystem;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDCoefficients;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -69,6 +71,12 @@ public class Flywheel {
      */
     public double getPower(){
         return flywheel.getPower();
+    }
+    public PIDFCoefficients getPIDFCoefficients(){
+        return flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+    }
+    public void setPIDFCoefficients(double P, double I, double D, double F) {
+        flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(P,I,D,F));
     }
 
     public void telemetry() {
