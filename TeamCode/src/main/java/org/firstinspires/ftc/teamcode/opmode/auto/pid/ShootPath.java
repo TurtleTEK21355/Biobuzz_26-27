@@ -34,11 +34,7 @@ public class ShootPath extends LinearCommandOpMode {
     }
 
     public void commands () {
-        addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
-        addCommand(new FlywheelSetVelocity(robot.getFlywheel(), 220));
-        addCommand(new GatesOpen(robot.getGate()));
-        addCommand(new MotorSetPower(robot.getAugur(), 0.5));
-        addCommand(new MotorSetPower(robot.getIntake(), 0.65));
+        addCommand(new ShootCommand(robot));
 
         addCommand(new TimerCommand(2500));
         addCommand(new GatesClose(robot.getGate()));
