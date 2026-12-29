@@ -20,29 +20,21 @@ import org.firstinspires.ftc.teamcode.robot.Sting;
 public class TestFallback extends LinearCommandOpMode {
     //Robot Start
 
-    Sting robot;
+
     Pose2D tolerance = new Pose2D(1.5,1.5,10);
 
     @Override
     public void initialize() {
         TelemetryPasser.telemetry = telemetry;
-        robot = Sting.build(hardwareMap);
-        sleep(500);
-        robot.getPinpoint().setPosition(new Pose2D(48, 9, 180));
-        sleep(300);
-        robot.getPinpoint().positionTelemetry();
         telemetry.update();
         commands();
     }
 
     public void commands () {
+        addCommand(new TimerCommand(2000));
         addCommand(new EnableFallback());
-
-        fallbackCommands();
-    }
-
-    public void fallbackCommands(){
         addFallbackCommand(new Check());
+        addFallbackCommand(new TimerCommand(2000));
     }
 
     @Override

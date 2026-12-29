@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.command.GatesClose;
 import org.firstinspires.ftc.teamcode.command.GatesOpen;
 import org.firstinspires.ftc.teamcode.command.MotorSetPower;
 import org.firstinspires.ftc.teamcode.command.ServoSetPosition;
+import org.firstinspires.ftc.teamcode.command.ShootCommand;
 import org.firstinspires.ftc.teamcode.command.UntilAprilTag;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
@@ -56,11 +57,6 @@ public class OppositeShootPath extends LinearCommandOpMode {
         addCommand(new TimerCommand(1000));
         addCommand(new MotorSetPower(robot.getIntake(), 0.65));
 
-        addCommand(new SimultaneousAnyCommand(new MovePIDCommand(new Pose2D(44, 126, 0), 0.45, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()), new TimerCommand(1000)));
-        addCommand(new SimultaneousAnyCommand(new MovePIDCommand(new Pose2D(51, 127, 0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()), new TimerCommand(750)));
-        addCommand(new SimultaneousAnyCommand(new MovePIDCommand(new Pose2D(41, 127, 0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()), new TimerCommand(750)));
-        addCommand(new SimultaneousAnyCommand(new MovePIDCommand(new Pose2D(51, 127, 0), 1, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()), new TimerCommand(750)));
-
         addCommand(new MovePIDHoldTimeCommand(new Pose2D(44, 110, 0), 1000, 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.4));
         addCommand(new TimerCommand(1000));
@@ -79,6 +75,9 @@ public class OppositeShootPath extends LinearCommandOpMode {
         addCommand(new MotorSetPower(robot.getAugur(), 0));
         addCommand(new MotorSetPower(robot.getIntake(), 0));
         addCommand(new MovePIDCommand(new Pose2D(61, 124, 0), 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+
+//        --------------------------------------------------------
+
         addCommand(new MovePIDHoldTimeCommand(new Pose2D(9, 124, 0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addFallbackCommand(new MotorSetPower(robot.getAugur(), 0));
         addFallbackCommand(new MotorSetPower(robot.getIntake(), 0));

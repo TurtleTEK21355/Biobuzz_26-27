@@ -7,19 +7,27 @@ import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 
 public abstract class LinearCommandOpMode extends LinearOpMode {
     protected CommandScheduler commandScheduler = new CommandScheduler();
-    protected boolean fallback = false;
+    protected Boolean fallback = false;
+    private boolean isCompleted;
     @Override
     public void runOpMode() {
         TelemetryPasser.telemetry = telemetry;
         initialize(); //where you put in commands and configuration
         waitForStart();
-        while (!commandScheduler.isCompleted() && !commandScheduler.isCompletedFallback() && opModeIsActive()) {
+        isCompleted=commandScheduler.isCompleted();
+        while (!isCompleted && opModeIsActive()) {
             commandScheduler.loop();
-            if (!fallback) commandScheduler.loop();
-            else commandScheduler.fallbackLoop();
+            if (!this.fallback) {commandScheduler.loop();}
+            else {commandScheduler.fallbackLoop();}
+
             TelemetryPasser.telemetry.addLine(commandScheduler.getTelemetry());
             TelemetryPasser.telemetry.update();
-            fallback = commandScheduler.getData("fallback").equals(true);
+
+            Object fallback = commandScheduler.getData("fallback");
+            if (fallback!= null && fallback.getClass() == Boolean.class) {this.fallback = (Boolean) fallback;}
+
+            if (!this.fallback){isCompleted=commandScheduler.isCompleted();}
+            else {isCompleted=commandScheduler.isCompletedFallback();}
         }
         cleanup(); //for blackboard or resetting of odometry
     }
