@@ -1,21 +1,19 @@
-package org.firstinspires.ftc.teamcode.opmode.auto.pid;
+package org.firstinspires.ftc.teamcode.opmode.test;
 
 //import com.bylazar.configurables.annotations.Configurable;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
-import org.firstinspires.ftc.libcode.examples.command.MovePIDCommand;
-import org.firstinspires.ftc.libcode.examples.command.MovePIDHoldTimeCommand;
 import org.firstinspires.ftc.libcode.examples.command.TimerCommand;
 import org.firstinspires.ftc.libcode.library.commandsinternal.LinearCommandOpMode;
 import org.firstinspires.ftc.libcode.library.internal.Pose2D;
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
-import org.firstinspires.ftc.teamcode.command.*;
 import org.firstinspires.ftc.teamcode.command.test.Check;
 import org.firstinspires.ftc.teamcode.command.test.EnableFallback;
-import org.firstinspires.ftc.teamcode.robot.Sting;
 
 //@Configurable
+@Disabled
 @Autonomous(name= "Test Fallback", group = "2")
 public class TestFallback extends LinearCommandOpMode {
     //Robot Start

@@ -36,14 +36,6 @@ public class ShootPath extends LinearCommandOpMode {
     public void commands () {
         addCommand(new ShootCommand(robot));
 
-        addCommand(new TimerCommand(2500));
-        addCommand(new GatesClose(robot.getGate()));
-        addCommand(new MotorSetPower(robot.getAugur(), 0));
-        addCommand(new MotorSetPower(robot.getIntake(), 0));
-
-
-        addCommand(new ServoSetPosition(robot.getPollenPusher(), 0.1));
-
         addCommand(new MovePIDCommand(new Pose2D(12,12,180), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addCommand(new MovePIDHoldTimeCommand(new Pose2D(10,94,180), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
     }

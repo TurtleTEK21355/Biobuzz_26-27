@@ -3,12 +3,14 @@ package org.firstinspires.ftc.teamcode.opmode.test;
 //import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 //import com.bylazar.gamepad.PanelsGamepad;
 //import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.teamcode.robot.Sting;
 
+@Disabled
 @TeleOp(name = "Flywheel Test")
 public class FlywheelTest extends LinearOpMode {
     Sting robot;

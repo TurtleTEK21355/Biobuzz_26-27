@@ -39,13 +39,8 @@ public class OppositeShootPath extends LinearCommandOpMode {
     }
 
     public void commands () {
-        addCommand(new UntilAprilTag(robot.getWebcam(), robot.getPinpoint(), 13000));
+        addCommand(new UntilAprilTag(robot.getWebcam(), robot.getPinpoint(), 10000));
         addCommand(new ShootCommand(robot));
-
-        addCommand(new TimerCommand(3500));
-        addCommand(new GatesClose(robot.getGate()));
-        addCommand(new MotorSetPower(robot.getAugur(), 0));
-        addCommand(new MotorSetPower(robot.getIntake(), 0));
 
         addCommand(new MovePIDCommand(new Pose2D(61, 110, 0), 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addCommand(new MovePIDHoldTimeCommand(new Pose2D(44, 110, 0), 1000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
@@ -63,16 +58,11 @@ public class OppositeShootPath extends LinearCommandOpMode {
         addCommand(new MotorSetPower(robot.getAugur(), -0.4));
         addCommand(new ShootCommand(robot));
 
-
-        addCommand(new TimerCommand(2500));
-        addCommand(new GatesClose(robot.getGate()));
-        addCommand(new MotorSetPower(robot.getAugur(), 0));
-        addCommand(new MotorSetPower(robot.getIntake(), 0));
         addCommand(new MovePIDCommand(new Pose2D(61, 124, 0), 0.75, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
+        addCommand(new MovePIDHoldTimeCommand(new Pose2D(9, 124, 0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
 
 //        --------------------------------------------------------
 
-        addCommand(new MovePIDHoldTimeCommand(new Pose2D(9, 124, 0), 2000, 0.65, robot.getDrivetrain(), robot.getPinpoint(), tolerance, robot.getIMU()));
         addFallbackCommand(new MotorSetPower(robot.getAugur(), 0));
         addFallbackCommand(new MotorSetPower(robot.getIntake(), 0));
         addFallbackCommand(new GatesClose(robot.getGate()));

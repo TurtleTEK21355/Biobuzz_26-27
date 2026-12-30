@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.command;
 
+import org.firstinspires.ftc.libcode.examples.command.TimerCommand;
 import org.firstinspires.ftc.libcode.library.commandsinternal.Command;
 import org.firstinspires.ftc.libcode.library.commandsinternal.CommandScheduler;
 import org.firstinspires.ftc.teamcode.robot.Sting;
@@ -17,7 +18,10 @@ public class ShootCommand extends Command {
         commandScheduler.add(new GatesOpen(robot.getGate()));
         commandScheduler.add(new MotorSetPower(robot.getAugur(), 0.5));
         commandScheduler.add(new MotorSetPower(robot.getIntake(), 0.65));
-
+        commandScheduler.add(new TimerCommand(2500));
+        commandScheduler.add(new GatesClose(robot.getGate()));
+        commandScheduler.add(new MotorSetPower(robot.getAugur(), 0));
+        commandScheduler.add(new MotorSetPower(robot.getIntake(), 0));
     }
 
     @Override
