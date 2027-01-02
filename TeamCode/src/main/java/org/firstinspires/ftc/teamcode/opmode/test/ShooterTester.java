@@ -18,7 +18,7 @@ public class ShooterTester extends OpMode {
         telemetry = dashboard.getTelemetry();
         TelemetryPasser.telemetry = telemetry;
         robot = Sting.build(hardwareMap);
-        robot.getFlywheel().setPIDFCoefficients(12, 3, 0, 0);
+        robot.getFlywheel().setPIDFCoefficients(350, 0, 0, 0);
     }
 
     @Override
@@ -29,13 +29,20 @@ public class ShooterTester extends OpMode {
         telemetry.addData("Flywheel PIDF:", robot.getFlywheel().getPIDFCoefficients());
 
 
-        robot.getAugur().setPower(0.8);
-        robot.getIntake().setPower(0.7);
-        robot.getPollenPusher().setPosition(0.4);
+        if (gamepad1.left_bumper) {
+            robot.getAugur().setPower(0.8);
+            robot.getIntake().setPower(0.7);
+            robot.getPollenPusher().setPosition(0.4);
+        } else {
+            robot.getAugur().setPower(0);
+            robot.getIntake().setPower(0);
+        }
         robot.getFlywheel().setVelocity(265);
 
-        if (gamepad1.a) {if (robot.getFlywheel().getVelocity()>255) robot.getGate().open();}
-        else robot.getGate().close();
+//        if (gamepad1.a) {if (robot.getFlywheel().getVelocity()>255)
+            robot.getGate().open();
+//    }
+//        else robot.getGate().close();
 
         telemetry.update();
     }

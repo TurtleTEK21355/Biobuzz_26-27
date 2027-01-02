@@ -10,31 +10,14 @@ import org.firstinspires.ftc.libcode.library.internal.telemetry.TelemetryPasser;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 /**
- * <div style="background-color: #0CA366; color: black; border-bottom: 4px dashed black;">
- * <h1>Mechanum Drive</h1>
- * <p>This drivetrain type uses 4 mechanum wheels in a standard linear setup.
- * This layout allows for optimal control on a flat surface.
- * Due to the nature of mechanum wheel,
- * this drivetrain type is not optimal for slopes or rough surfaces.</p>
+ * <div style="background-color: #0CA366; color: black;">
+ * <h1>Flywheel</h1>
+ * <hr/>
+ * <p>It's a flywheel.</p>
  * </div>
- * <div style="background-color: #009AD2; color: black; border-top: 4px dashed black;">
- * <h6>Strengths:</h4>
- * <ul>
- *     <li>Linear Movement</li>
- *     <li>Strafing</li>
- *     <li>Rotation</li>
- *     <li>Agility</li>
- * </ul>
- * <h6>Weaknesses</h6>
- * <ul>
- *     <li>Prone to slipping</li>
- *     <li>Only works on flat surfaces</li>
- * </ul>
- * </div>
- * @author Phillip
  * @author Noah
- * @since 03/15/2026
- * @version 0.1.0 (04/02/2026)
+ * @since October 2026
+ * @version 0.1.3
  */
 public class Flywheel {
     private final DcMotorEx flywheel;

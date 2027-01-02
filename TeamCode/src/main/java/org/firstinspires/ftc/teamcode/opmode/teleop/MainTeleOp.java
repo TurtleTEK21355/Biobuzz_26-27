@@ -18,7 +18,7 @@ public class MainTeleOp extends OpMode {
     public void init() {
         TelemetryPasser.telemetry = telemetry;
         robot = Sting.build(hardwareMap);
-
+        robot.getFlywheel().setPIDFCoefficients(350, 0, 0, 0);
         telemetry.addLine("Controls here:\n");
         telemetry.addLine("Controller 1:");
         telemetry.addLine("Drivetrain: Joysticks");
